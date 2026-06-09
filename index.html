@@ -1,0 +1,1795 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Minecraft Советы и Инструменты</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #0a0a14;
+    color: #e0e0e0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 24px 60px;
+  }
+
+  /* ===== Главная — две половины ===== */
+  .main-page {
+    display: flex;
+    min-height: 85vh;
+    margin: -30px -24px;
+    position: relative;
+  }
+
+  .main-half {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 24px;
+  }
+
+  .main-half.left {
+    background: #05080a;
+  }
+
+  .main-half.right {
+    background: #0a0a14;
+  }
+
+  /* Canvas для правой половины (Ansoft) */
+  #ansoft-canvas {
+    position: fixed;
+    top: 0; left: 50%;
+    width: 50%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* Canvas для Ansoft на весь экран */
+  #ansoft-full-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Canvas для цифрового дождя (левая половина) */
+  #matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .left-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .right-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ansoft-skin-img {
+    width: auto;
+    height: 340px;
+    position: relative;
+    image-rendering: auto;
+    filter: drop-shadow(0 0 30px rgba(148, 163, 184, 0.15));
+  }
+
+  /* Хакер */
+  .hacker-img {
+    width: auto;
+    height: 340px;
+    position: relative;
+    image-rendering: auto;
+    filter: drop-shadow(0 0 30px rgba(74, 222, 128, 0.2));
+    animation: hackerGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes hackerGlow {
+    0% { filter: drop-shadow(0 0 20px rgba(74, 222, 128, 0.1)); }
+    100% { filter: drop-shadow(0 0 50px rgba(74, 222, 128, 0.3)); }
+  }
+
+  /* Заголовок поверх обеих половин */
+  .main-title-wrap {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .main-title-wrap h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+    pointer-events: auto;
+    display: inline-block;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+  }
+
+  .main-title-wrap .subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #ccc;
+    margin-top: 6px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+    pointer-events: auto;
+  }
+
+  @keyframes titleGlow {
+    0% { text-shadow: 0 4px 30px rgba(0,0,0,0.8); }
+    100% { text-shadow: 0 4px 40px rgba(74, 222, 128, 0.2), 0 4px 30px rgba(0,0,0,0.8); }
+  }
+
+  /* Табличка */
+  .sign-btn {
+    width: 260px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .sign-btn:hover {
+    transform: translateY(-8px) scale(1.03);
+  }
+
+  .sign-btn:active {
+    transform: translateY(-2px) scale(0.98);
+  }
+
+  .sign-board {
+    width: 100%;
+    padding: 24px 20px 20px;
+    background: linear-gradient(180deg, #c4954a 0%, #a87d3a 40%, #8a6530 100%);
+    border: 4px solid #6d4f20;
+    border-radius: 6px 6px 2px 2px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 2px 0 rgba(255,255,255,0.15), inset 0 -2px 0 rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+  }
+
+  .sign-btn:hover .sign-board {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.15), inset 0 -2px 0 rgba(0,0,0,0.2);
+  }
+
+  .sign-board::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(90deg, transparent 0px, transparent 30px, rgba(0,0,0,0.04) 30px, rgba(0,0,0,0.04) 32px);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .sign-board::after {
+    content: '';
+    position: absolute;
+    top: 4px; left: 4px; right: 4px; bottom: 4px;
+    border: 2px solid rgba(0,0,0,0.1);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .sign-stick {
+    width: 14px;
+    height: 30px;
+    background: linear-gradient(180deg, #a87d3a, #7a5a28);
+    border: 3px solid #5d3f18;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .sign-board .sign-label {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sign-board .sign-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sign-board .sign-hint {
+    font-size: 10px;
+    font-weight: 500;
+    color: #e8d5a0;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+    border-top: 2px solid rgba(255,255,255,0.1);
+    padding-top: 8px;
+    width: 70%;
+  }
+
+  .sign-arrow {
+    display: inline-block;
+    animation: arrowBounce 2s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+  }
+
+  /* ===== Страницы ===== */
+  .page { display: none; }
+  .page.active { display: block; animation: pageIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Полноэкранный дождь для Soft */
+  #soft-matrix-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .page-soft-wrap,
+  .page-ansoft-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+    animation: fadeInUp 0.8s ease;
+  }
+
+  .page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+  }
+
+  .page-header .subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6666aa;
+    letter-spacing: 1px;
+  }
+
+  .warning-box {
+    background: linear-gradient(135deg, rgba(245, 200, 66, 0.06), rgba(245, 200, 66, 0.02));
+    border: 1px solid rgba(245, 200, 66, 0.2);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin: 0 0 40px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .warning-box p {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 2;
+    color: #f5d08f;
+    letter-spacing: 0.5px;
+  }
+
+  .section {
+    margin-bottom: 50px;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+
+  .section-header .badge {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+  }
+  .badge.free {
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    color: #4ade80;
+  }
+  .badge.paid {
+    background: rgba(245, 200, 66, 0.1);
+    border: 1px solid rgba(245, 200, 66, 0.25);
+    color: #f5c842;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    font-weight: 400;
+    color: #6666aa;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+
+  .mods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .mod-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 22px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mod-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg,
+      rgba(255, 200, 80, 0.12) 0%,
+      rgba(100, 220, 255, 0.10) 20%,
+      rgba(200, 120, 255, 0.08) 40%,
+      rgba(120, 80, 220, 0.12) 60%,
+      rgba(80, 40, 180, 0.15) 80%,
+      rgba(40, 20, 120, 0.18) 100%
+    );
+    background-size: 100% 200%;
+    background-position: 0 0;
+    pointer-events: none;
+    transition: background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+
+  .mod-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-4px) scale(1.01);
+    background: rgba(255,255,255,0.04);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .mod-card:hover::before {
+    animation: shimmerWave 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmerWave {
+    0% { background-position: 0 0; }
+    25% { background-position: 10% 30%; }
+    50% { background-position: -5% 50%; }
+    75% { background-position: 8% 20%; }
+    100% { background-position: 0 0; }
+  }
+
+  .mod-card .mod-name,
+  .mod-card .mod-type,
+  .mod-card .mod-desc,
+  .mod-card .mod-tags,
+  .mod-card .mod-source {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mod-card .mod-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+
+  .mod-card .mod-type {
+    font-size: 12px;
+    color: #7c6cf0;
+    display: block;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .mod-card .mod-desc {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #b0b0d0;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .mod-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .mod-tags span {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: rgba(124, 108, 240, 0.08);
+    border: 1px solid rgba(124, 108, 240, 0.15);
+    color: #b898f0;
+    letter-spacing: 0.3px;
+  }
+
+  a.mod-source {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8888cc;
+    padding: 6px 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    display: inline-block;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(255,255,255,0.04);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  a.mod-source:hover {
+    color: #b898f0;
+    border-color: rgba(124, 108, 240, 0.3);
+    background: rgba(124, 108, 240, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  .tip-item {
+    background: rgba(74, 222, 128, 0.03);
+    border: 1px solid rgba(74, 222, 128, 0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #9fdfb0;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+  }
+  .tip-item:hover {
+    border-color: rgba(74, 222, 128, 0.25);
+    background: rgba(74, 222, 128, 0.06);
+    transform: translateX(4px);
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    color: #ccc;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-top: 40px;
+    backdrop-filter: blur(4px);
+  }
+
+  .back-btn:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.2);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    gap: 14px;
+  }
+
+  .back-btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .text-center { text-align: center; }
+
+  .mod-card {
+    animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .mods-grid .mod-card:nth-child(1) { animation-delay: 0.05s; }
+  .mods-grid .mod-card:nth-child(2) { animation-delay: 0.1s; }
+  .mods-grid .mod-card:nth-child(3) { animation-delay: 0.15s; }
+  .mods-grid .mod-card:nth-child(4) { animation-delay: 0.2s; }
+  .mods-grid .mod-card:nth-child(5) { animation-delay: 0.25s; }
+  .mods-grid .mod-card:nth-child(6) { animation-delay: 0.3s; }
+  .mods-grid .mod-card:nth-child(7) { animation-delay: 0.35s; }
+  .mods-grid .mod-card:nth-child(8) { animation-delay: 0.4s; }
+  .mods-grid .mod-card:nth-child(9) { animation-delay: 0.45s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 20px 16px 40px; }
+    .main-page { flex-direction: column; margin: -20px -16px; }
+    .main-half { padding: 30px 20px; min-height: 50vh; }
+    .main-half.left { border-bottom: 1px solid rgba(74, 222, 128, 0.1); }
+    .main-title-wrap { position: relative; top: auto; left: auto; transform: none; width: auto; margin-bottom: 20px; }
+    .main-title-wrap h1 { font-size: 20px; }
+    .main-title-wrap .subtitle { font-size: 12px; }
+    .hacker-img { height: 260px; }
+    .ansoft-skin-img { height: 260px; }
+    .sign-btn { width: 220px; }
+    .sign-board { padding: 20px 14px 18px; min-height: 110px; }
+    .sign-board .sign-label { font-size: 26px; }
+    .page-header h1 { font-size: 20px; }
+    .section-header h2 { font-size: 16px; }
+    .section-desc { font-size: 12px; }
+    .mod-card { padding: 18px; }
+    .mod-card .mod-name { font-size: 15px; }
+    .mod-card .mod-desc { font-size: 12px; }
+    .mod-tags span { font-size: 10px; }
+    .tip-item { font-size: 12px; padding: 12px 14px; }
+    .back-btn { padding: 14px 28px; font-size: 13px; }
+    .warning-box p { font-size: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 16px 12px 32px; }
+    .main-page { margin: -16px -12px; }
+    .main-half { padding: 24px 16px; min-height: 45vh; }
+    .main-title-wrap h1 { font-size: 17px; }
+    .main-title-wrap .subtitle { font-size: 10px; }
+    .hacker-img { height: 200px; }
+    .ansoft-skin-img { height: 200px; }
+    .sign-btn { width: 190px; }
+    .sign-board { padding: 16px 10px 14px; min-height: 90px; }
+    .sign-board .sign-label { font-size: 22px; }
+    .sign-board .sign-icon { font-size: 20px; }
+    .sign-board .sign-hint { font-size: 8px; }
+    .sign-stick { height: 18px; width: 10px; }
+    .page-header { margin-bottom: 24px; padding-bottom: 20px; }
+    .page-header h1 { font-size: 16px; }
+    .page-header .subtitle { font-size: 11px; }
+    .section { margin-bottom: 30px; }
+    .section-header h2 { font-size: 14px; }
+    .section-header .badge { font-size: 10px; padding: 3px 10px; }
+    .section-desc { font-size: 11px; margin-bottom: 14px; }
+    .mods-grid { grid-template-columns: 1fr; gap: 10px; }
+    .mod-card { padding: 14px; }
+    .mod-card .mod-name { font-size: 14px; }
+    .mod-card .mod-type { font-size: 11px; }
+    .mod-card .mod-desc { font-size: 12px; line-height: 1.5; }
+    .mod-tags span { font-size: 10px; padding: 2px 8px; }
+    a.mod-source { font-size: 11px; padding: 5px 10px; }
+    .tips-grid { grid-template-columns: 1fr; gap: 8px; }
+    .tip-item { font-size: 11px; padding: 10px 12px; }
+    .back-btn { padding: 12px 24px; font-size: 12px; margin-top: 24px; }
+    .warning-box { padding: 14px 16px; margin: 0 0 24px; }
+    .warning-box p { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Canvas для страницы Soft (весь экран) -->
+<canvas id="soft-matrix-canvas" style="display:none"></canvas>
+<!-- Canvas для страницы Ansoft (весь экран) -->
+<canvas id="ansoft-full-canvas" style="display:none"></canvas>
+
+<div class="container">
+
+  <!-- ===== ГЛАВНАЯ ===== -->
+  <div class="main-page" id="main-page">
+    <div class="main-title-wrap">
+      <h1>КАК ВЫ ПРЕДПОЧИТАЕТЕ ИГРАТЬ?</h1>
+      <div class="subtitle">ВЫБЕРИТЕ СВОЙ СТИЛЬ</div>
+    </div>
+    <div class="main-half left">
+      <canvas id="matrix-canvas"></canvas>
+      <div class="left-content">
+        <img class="hacker-img" src="https://s.namemc.com/3d/skin/body.png?id=2e7a33620630b685&model=classic&width=200&height=400" alt="Hacker Skin">
+        <button class="sign-btn" onclick="showPage('soft')">
+          <div class="sign-board">
+            <span class="sign-icon">⚔️</span>
+            <span class="sign-label">SOFT</span>
+            <span class="sign-hint">НАЖМИ <span class="sign-arrow">→</span></span>
+          </div>
+          <div class="sign-stick"></div>
+        </button>
+      </div>
+    </div>
+    <div class="main-half right">
+      <canvas id="ansoft-canvas"></canvas>
+      <div class="right-content">
+        <img class="ansoft-skin-img" src="https://minecraft-inside.ru/uploads/skins/bf/1f/270271_3d.png" alt="Ansoft Skin">
+        <button class="sign-btn" onclick="showPage('ansoft')">
+          <div class="sign-board">
+            <span class="sign-icon">🛡️</span>
+            <span class="sign-label">ANSOFT</span>
+            <span class="sign-hint">НАЖМИ <span class="sign-arrow">→</span></span>
+          </div>
+          <div class="sign-stick"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SOFT (читы) ===== -->
+  <div class="page page-soft-wrap" id="page-soft">
+    <div class="page-header">
+      <h1>ИНСТРУМЕНТЫ ДЛЯ ИГРОКОВ С ЧИТАМИ</h1>
+      <div class="subtitle">Подборка клиентов, модов и ресурс-паков для нелегальной игры</div>
+    </div>
+
+    <div class="warning-box">
+      <p>⚠ БУДЬТЕ ОСТОРОЖНЫ ПРИ ИГРЕ С НЕЛЕГАЛЬНЫМИ МОДАМИ И ВЕРСИЯМИ ИГРЫ. ДАЛЬНЕЙШУЮ ОТВЕТСТВЕННОСТЬ ЗА СЕБЯ ВЫ НЕСЕТЕ САМИ!</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>🆓 БЕСПЛАТНЫЕ ЧИТ-КЛИЕНТЫ <span class="badge free">FREE</span></h2>
+      </div>
+      <div class="section-desc">Полнофункциональные клиенты для анархии и PVP с открытым исходным кодом</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">Meteor Client</div>
+          <span class="mod-type">Hacked Client — Fabric</span>
+          <div class="mod-desc">Современный клиент с открытым кодом для 1.16+. Модули: AimAssist, AntiKnockback, CrystalAura, AutoMine, Flight, Speed, Nuker, ESP, KillAura.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>2b2t</span><span>Anarchy</span></div>
+          <a href="https://meteorclient.com" target="_blank" rel="noopener" class="mod-source">meteorclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Wurst Client</div>
+          <span class="mod-type">Hacked Client — Forge</span>
+          <div class="mod-desc">Легендарный клиент с десятками модулей. KillAura, Nuker, Flight, Speed, X-Ray, AutoFish, AutoBuild, BedNuker, ESP. Версии от 1.7 до 1.20.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Anarchy</span></div>
+          <a href="https://wurstclient.net" target="_blank" rel="noopener" class="mod-source">wurstclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Inertia Client</div>
+          <span class="mod-type">Hacked Client — Forge</span>
+          <div class="mod-desc">Бесплатный PVP-клиент. AimBot, TriggerBot, AutoArmor, ESP, Velocity, Criticals, AutoPot. Хороший анти-детект для многих серверов.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Anarchy</span><span>PVP</span></div>
+          <a href="https://inertiaclient.com" target="_blank" rel="noopener" class="mod-source">inertiaclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Ares Client</div>
+          <span class="mod-type">Hacked Client — Fabric</span>
+          <div class="mod-desc">Новый клиент на Fabric с современным дизайном. KillAura, Scaffold, Speed, Flight, AntiKnockback, NoFall, AutoTotem, ESP, Trajectories.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Anarchy</span></div>
+          <a href="https://aresclient.org" target="_blank" rel="noopener" class="mod-source">aresclient.org</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">SalHack</div>
+          <span class="mod-type">Hacked Client — Forge</span>
+          <div class="mod-desc">Бесплатный клиент с открытым кодом. CrystalAura, Surround, AutoCrystal, HoleFiller, PistonAura. Заточен под Crystal PVP на 1.12.2.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Crystal PVP</span></div>
+          <a href="https://github.com/search?q=SalHack+Minecraft" target="_blank" rel="noopener" class="mod-source">GitHub — SalHack</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Phobos Client</div>
+          <span class="mod-type">Hacked Client — Forge</span>
+          <div class="mod-desc">Клиент для продвинутого PVP. AutoCrystal, Criticals, Speed, AntiKnockback, Surround. Стабильная работа с античитами.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span></div>
+          <a href="https://github.com/search?q=Phobos+Minecraft+client" target="_blank" rel="noopener" class="mod-source">GitHub — Phobos</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Venus Ware</div>
+          <span class="mod-type">Hacked Client — Fabric</span>
+          <div class="mod-desc">Многофункциональный бесплатный клиент с упором на анархию. AutoCrystal, KillAura, Surround, HoleFiller, Baritone. Хороший анти-детект.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Anarchy</span><span>Free</span></div>
+          <a href="https://venusware.net" target="_blank" rel="noopener" class="mod-source">venusware.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Haruka 1.16.5</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Бесплатная версия Haruka для 1.16.5 с базовыми модулями. KillAura, ESP, Speed, AntiKnockback, Scaffold. Отличный вход в мир Haruka.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>Free</span></div>
+          <a href="https://github.com/search?q=Haruka+Minecraft+client" target="_blank" rel="noopener" class="mod-source">GitHub — Haruka</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Night DLC</div>
+          <span class="mod-type">DLC / Expansion</span>
+          <div class="mod-desc">Бесплатное DLC-расширение для читов с дополнительными модулями визуализации. Wallhack, NightVision, Brightness, AntiBlind, CustomESP.</div>
+          <div class="mod-tags"><span>Visuals</span><span>ESP</span><span>Free</span></div>
+          <a href="https://github.com/search?q=Night+DLC+Minecraft" target="_blank" rel="noopener" class="mod-source">GitHub — Night DLC</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Nix Client</div>
+          <span class="mod-type">Hacked Client — Fabric</span>
+          <div class="mod-desc">Бесплатный клиент с уникальным дизайном. AimAssist, TriggerBot, AutoArmor, ESP, Trajectories, Speed. Отличается низким потреблением FPS.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>Free</span></div>
+          <a href="https://github.com/search?q=Nix+Client+Minecraft" target="_blank" rel="noopener" class="mod-source">GitHub — Nix Client</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>💎 ПЛАТНЫЕ ЧИТ-КЛИЕНТЫ <span class="badge paid">PAID</span></h2>
+      </div>
+      <div class="section-desc">Премиум-клиенты с продвинутой защитой от античитов и эксклюзивными модулями</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">Future Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Элитный премиум-клиент с лучшим анти-детектом. Scaffold, Speed, KillAura, ESP, AntiKnockback, Surround. Цена: $25.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>AntiCheat Bypass</span></div>
+          <a href="https://futureclient.net" target="_blank" rel="noopener" class="mod-source">futureclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">RusherHack</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Топ-клиент для Crystal PVP и анархии. AutoCrystal, Surround, PistonAura, KillAura, Speed. Лучший для 2b2t. Цена: $30.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Anarchy</span><span>2b2t</span></div>
+          <a href="https://rusherhack.org" target="_blank" rel="noopener" class="mod-source">rusherhack.org</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Konas Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Премиум-клиент с фокусом на анархию. AutoCrystal, Speed, Surround, HoleFiller, AntiKnockback. Низкий процент обнаружения. Цена: $25.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Anarchy</span><span>Crystal PVP</span></div>
+          <a href="https://konasclient.com" target="_blank" rel="noopener" class="mod-source">konasclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Lambda Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Современный премиум-клиент. ClickGUI, Baritone интеграция, ESP, KillAura, Scaffold, Speed. Хороший support. Цена: $20.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://lambdaclient.net" target="_blank" rel="noopener" class="mod-source">lambdaclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Abyss Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Один из самых скрытных клиентов. Полный обход античитов, приватные алгоритмы. AutoCrystal, KillAura, Surround. Цена: $35.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>AntiCheat Bypass</span></div>
+          <a href="https://abyssclient.net" target="_blank" rel="noopener" class="mod-source">abyssclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Entropy Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Профессиональный клиент для киберспорта. Минимальный флаг на античитах. KillAura, AimAssist, TriggerBot, ESP. Цена: $40.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span><span>Competitive</span></div>
+          <a href="https://entropyclient.com" target="_blank" rel="noopener" class="mod-source">entropyclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Celestial Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Премиум-клиент с продвинутым обходом античитов. KillAura, AutoCrystal, Surround, Speed, ESP, AntiKnockback. Цена: $30.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>AntiCheat Bypass</span></div>
+          <a href="https://celestialclient.net" target="_blank" rel="noopener" class="mod-source">celestialclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Delta Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Мощный PVP-клиент с уникальными алгоритмами. AimAssist, TriggerBot, AutoPot, ESP, Velocity, Criticals. Цена: $25.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span><span>Competitive</span></div>
+          <a href="https://deltaclient.xyz" target="_blank" rel="noopener" class="mod-source">deltaclient.xyz</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Wexside Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Закрытый премиум-клиент с эксклюзивными модулями. KillAura, Scaffold, Speed, Flight, AntiKnockback, NoFall. Цена: $35.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Anarchy</span><span>Premium</span></div>
+          <a href="https://wexside.net" target="_blank" rel="noopener" class="mod-source">wexside.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Dimasik Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Популярный русскоязычный клиент с хорошим анти-детектом. AutoCrystal, Surround, KillAura, ESP, Speed. Цена: $20.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span><span>Crystal PVP</span></div>
+          <a href="https://dimasikclient.ru" target="_blank" rel="noopener" class="mod-source">dimasikclient.ru</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Expensive Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Элитный клиент премиум-сегмента. Полный набор модулей: KillAura, AutoCrystal, Surround, Scaffold, Speed, ESP. Цена: $50.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>Premium</span></div>
+          <a href="https://expensiveclient.org" target="_blank" rel="noopener" class="mod-source">expensiveclient.org</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Koshka Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Стильный премиум-клиент с интуитивным интерфейсом. AimAssist, TriggerBot, ESP, Velocity, AutoArmor, Trajectories. Цена: $25.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://koshkaclient.net" target="_blank" rel="noopener" class="mod-source">koshkaclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Minced Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Продвинутый клиент с фокусом на Crystal PVP. AutoCrystal, PistonAura, Surround, HoleFiller, KillAura. Цена: $30.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Anarchy</span><span>Crystal PVP</span></div>
+          <a href="https://mincedclient.com" target="_blank" rel="noopener" class="mod-source">mincedclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Zenith DLC</div>
+          <span class="mod-type">DLC / Expansion — Premium</span>
+          <div class="mod-desc">Премиум DLC-расширение с эксклюзивной анимацией и визуальными эффектами. CustomHit, ParticleBoost, Animations, ESP+. Цена: $15.</div>
+          <div class="mod-tags"><span>Visuals</span><span>Animations</span><span>Premium</span></div>
+          <a href="https://zenithdlc.net" target="_blank" rel="noopener" class="mod-source">zenithdlc.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Haruka 1.21.4</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Актуальная премиум-версия Haruka для Minecraft 1.21.4. Все модули: KillAura, ESP, Speed, Scaffold, AntiKnockback, AutoCrystal. Цена: $45.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span><span>Latest</span></div>
+          <a href="https://harukaclient.net" target="_blank" rel="noopener" class="mod-source">harukaclient.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Nursultan Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Премиум-клиент с широким функционалом. AimAssist, KillAura, ESP, Speed, Flight, NoFall, AutoTotem. Отличается стабильностью. Цена: $20.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span><span>Stable</span></div>
+          <a href="https://nursultanclient.com" target="_blank" rel="noopener" class="mod-source">nursultanclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Rokstar Client</div>
+          <span class="mod-type">Hacked Client — Premium</span>
+          <div class="mod-desc">Известный премиум-клиент для PVP и анархии. AutoCrystal, Surround, KillAura, Scaffold, Speed, AntiKnockback. Цена: $30.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Anarchy</span><span>PVP</span></div>
+          <a href="https://rokstarclient.net" target="_blank" rel="noopener" class="mod-source">rokstarclient.net</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>👁 X-RAY И RESOURCE PACKS <span class="badge free">FREE</span></h2>
+      </div>
+      <div class="section-desc">Простые способы видеть сквозь стены без установки сложных модов</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">X-Ray Ultimate</div>
+          <span class="mod-type">Resource Pack</span>
+          <div class="mod-desc">Ресурс-пак, делающий все блоки прозрачными кроме руд. Работает на любой версии — просто установи как обычный ресурс-пак.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/search?search=x-ray" target="_blank" rel="noopener" class="mod-source">Planet Minecraft / CurseForge</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">FullBright</div>
+          <span class="mod-type">Resource Pack / Mod</span>
+          <div class="mod-desc">Увеличивает яркость до максимума. Видно всё в пещерах и ночью как днём. Есть версия как ресурс-пак и как мод для Forge/Fabric.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">XRay Mod (Forge)</div>
+          <span class="mod-type">Forge Mod</span>
+          <div class="mod-desc">Настраиваемый X-Ray мод для Forge. Можно выбрать какие блоки подсвечивать, включить/выключить по кнопке. 1.12-1.20.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Anarchy</span></div>
+          <a href="https://www.curseforge.com/minecraft/search?search=xray" target="_blank" rel="noopener" class="mod-source">CurseForge — XRay Mod</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Wall Hack ESP</div>
+          <span class="mod-type">Resource Pack</span>
+          <div class="mod-desc">Делает стены и потолки частично прозрачными. Видно мобов и игроков сквозь стены. Работает без установки модов.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span></div>
+          <a href="https://www.planetminecraft.com/search/?q=wall+hack" target="_blank" rel="noopener" class="mod-source">Planet Minecraft</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>💡 СОВЕТЫ ДЛЯ ИГРЫ С ЧИТАМИ</h2>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-item">🔹 Используйте VPN при игре с читами — ваш IP может быть заблокирован навсегда</div>
+        <div class="tip-item">🔹 На Spookytime и Funtime стоят Grim + Vulcan — настраивайте модули аккуратно</div>
+        <div class="tip-item">🔹 Скачивайте клиенты только с официальных сайтов — на форумах лежат стиллеры</div>
+        <div class="tip-item">🔹 Для KillAura ставьте delay 100-200ms на серверах с античитами</div>
+        <div class="tip-item">🔹 Делайте бэкап .minecraft перед установкой читов</div>
+        <div class="tip-item">🔹 На Spookytime не используйте Flight и Speed выше 1.5 — Matrix банит мгновенно</div>
+        <div class="tip-item">🔹 Платные клиенты (Future, RusherHack) имеют лучший анти-детект</div>
+        <div class="tip-item">🔹 Используйте альт-аккаунты для теста читов — не рискуйте основным</div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="back-btn" onclick="showPage('main')">← НА ГЛАВНУЮ</button>
+    </div>
+  </div>
+
+  <!-- ===== ANSOFT (легальные моды) ===== -->
+  <div class="page page-ansoft-wrap" id="page-ansoft">
+    <div class="page-header">
+      <h1>ДОПОЛНЕНИЯ ДЛЯ ИГРОКОВ С ЛЕГАЛЬНЫМ НАСТРОЕМ</h1>
+      <div class="subtitle">Легальные моды для PVP, PVE, оптимизации и удобства — всё для честной игры</div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>🆓 БЕСПЛАТНЫЕ PVP МОДЫ <span class="badge free">FREE</span></h2>
+      </div>
+      <div class="section-desc">Легальные утилиты для улучшения PVP-опыта, разрешённые на большинстве серверов</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">ToggleSneak</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Автоматически зажимает Shift при нажатии. Освобождает палец для других действий. Легален абсолютно на всех серверах.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Better Sprinting</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Авто-спринт и бег в бок (Sprint-Sideways). Даёт серьёзное преимущество в PVP — сложнее попасть по бегущему боком игроку.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>PVP</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Keystrokes Mod</div>
+          <span class="mod-type">HUD Mod</span>
+          <div class="mod-desc">Отображает нажатые клавиши и CPS на экране. Помогает анализировать клики, учиться джамп-клику и баттерфлай-клику.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Armor Status HUD</div>
+          <span class="mod-type">HUD Mod</span>
+          <div class="mod-desc">Показывает прочность всей брони цифрами на экране. Никогда не попадёте в ситуацию с треснувшим шлемом в бою.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ProjectL / CustomCrosshair</div>
+          <span class="mod-type">PVP Mod</span>
+          <div class="mod-desc">Кастомный прицел с индикаторами: расстояние до цели, направление удара, критический удар. Настраиваемый дизайн.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVP</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Sound Physics</div>
+          <span class="mod-type">Audio Mod</span>
+          <div class="mod-desc">Реалистичные звуки шагов и окружения с учётом расстояния. По звуку можно определить позицию врага за стеной.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Smooth Scrolling</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Плавный скролл инвентаря. Маленькое изменение — огромная разница в PVP с большим количеством предметов.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://modrinth.com/mods" target="_blank" rel="noopener" class="mod-source">Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AutoSwitch</div>
+          <span class="mod-type">PVP Mod</span>
+          <div class="mod-desc">Автоматически переключает на нужный инструмент. В PVP мгновенно достаёт меч, в PVE — кирку для руды.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVE</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>💎 ПЛАТНЫЕ PVP КЛИЕНТЫ <span class="badge paid">PAID</span></h2>
+      </div>
+      <div class="section-desc">Премиум-клиенты со встроенными PVP-модами и косметикой</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">Badlion Client</div>
+          <span class="mod-type">Premium Client</span>
+          <div class="mod-desc">Популярный PVP-клиент с оптимизацией. Keystrokes, CPS, Armor Status, ToggleSneak, Ping Display. Premium подписка $5/мес.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>PVP</span></div>
+          <a href="https://badlion.net" target="_blank" rel="noopener" class="mod-source">badlion.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Lunar Client</div>
+          <span class="mod-type">Premium Client</span>
+          <div class="mod-desc">Очень популярный PVP-клиент с кучей встроенных модов. Минимальный буст FPS, блокировка ненужной анимации.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://lunarclient.com" target="_blank" rel="noopener" class="mod-source">lunarclient.com</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Labymod</div>
+          <span class="mod-type">Premium Client</span>
+          <div class="mod-desc">Клиент с Discord-интеграцией, кастомным HUD, эмоциями, оптимизацией. Поддерживает Forge и Fabric моды.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>PVP</span></div>
+          <a href="https://labymod.net" target="_blank" rel="noopener" class="mod-source">labymod.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">PVP Lounge</div>
+          <span class="mod-type">Premium Client</span>
+          <div class="mod-desc">Специализированный PVP-клиент с анти-лагом, подсветкой предметов, улучшенным HUD. AutoGG, AutoFriend.</div>
+          <div class="mod-tags"><span>Funtime</span><span>PVP</span></div>
+          <a href="https://pvplounge.net" target="_blank" rel="noopener" class="mod-source">pvplounge.net</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>🆓 БЕСПЛАТНЫЕ PVE МОДЫ <span class="badge free">FREE</span></h2>
+      </div>
+      <div class="section-desc">Моды для выживания, исследования мира и удобства в PVE-режиме</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">Just Enough Items (JEI)</div>
+          <span class="mod-type">Recipe Mod</span>
+          <div class="mod-desc">Показывает все предметы и рецепты крафта. Нажми R — рецепт, U — для чего используется. Незаменим в выживании.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Xaero's Minimap / World Map</div>
+          <span class="mod-type">Map Mod</span>
+          <div class="mod-desc">Миникарта + полноэкранная карта мира. Вейпоинты, отображение мобов, автосохранение карты. Лучший мап-мод для Fabric.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">JourneyMap</div>
+          <span class="mod-type">Map Mod</span>
+          <div class="mod-desc">Альтернатива Xaero's с большим количеством настроек. Миникарта, карта мира, маркеры, отображение в реальном времени.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AppleSkin</div>
+          <span class="mod-type">HUD Mod</span>
+          <div class="mod-desc">Показывает насыщенность еды и сколько здоровья восстановит каждый кусок. Полезно — не тратишь редкую еду впустую.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Gravestone Mod</div>
+          <span class="mod-type">QoL Mod</span>
+          <div class="mod-desc">При смерти появляется могилка со всеми вещами. Вещи не исчезают и не горят в лаве. Незаменим в хардкоре.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Inventory Profiles Next</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Сортировка инвентаря в один клик, быстрая загрузка/выгрузка сундуков. Экономит часы игры.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Nature's Compass</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Компас, показывающий направление к любому биому. Ищете грибной остров? Больше не надо бродить наугад.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>PVE</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Waystones</div>
+          <span class="mod-type">QoL Mod</span>
+          <div class="mod-desc">Телепортационные камни-якоря. Нашёл — активировал — телепортируйся обратно. Удобно для дальних экспедиций.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>PVE</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Jade / HWYLA / WTHIT</div>
+          <span class="mod-type">Info Mod</span>
+          <div class="mod-desc">Показывает информацию о блоке или мобе: название, мод, шанс дропа, здоровье. Полезно для изучения новых модов.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>💎 ПЛАТНЫЕ PVE МОДЫ <span class="badge paid">PAID</span></h2>
+      </div>
+      <div class="section-desc">Премиум-контент для PVE: карты, дата-паки и моды с уникальным контентом</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">OptiFine Cape</div>
+          <span class="mod-type">Cosmetic DLC</span>
+          <div class="mod-desc">Кастомный плащ и крылья для OptiFine. Без игрового преимущества, но стильно. Поддерживает разработчиков. От $10.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Косметика</span></div>
+          <a href="https://optifine.net" target="_blank" rel="noopener" class="mod-source">optifine.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Alex's Mobs — Fan Pack</div>
+          <span class="mod-type">Content DLC</span>
+          <div class="mod-desc">Эксклюзивные скины мобов, новые вариации существ, кастомные спавн-яйца. Patreon $5/мес.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>PVE</span></div>
+          <a href="https://www.patreon.com/AlexsMobs" target="_blank" rel="noopener" class="mod-source">Patreon — Alex's Mobs</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Dungeon Gear Pack</div>
+          <span class="mod-type">Content Pack</span>
+          <div class="mod-desc">Набор снаряжения для данжей: уникальное оружие, броня, артефакты. Сбалансировано для PVE. Цена: $8.</div>
+          <div class="mod-tags"><span>Funtime</span><span>Dungeons</span><span>PVE</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge (Paid DLC)</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">MythicMobs — Расширения</div>
+          <span class="mod-type">Server Plugin</span>
+          <div class="mod-desc">Готовые сценарии и конфиги: боссы, данжи, квесты. Покупается за $15-30 на SpigotMC.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Сервер</span></div>
+          <a href="https://www.spigotmc.org/resources/" target="_blank" rel="noopener" class="mod-source">SpigotMC / BuiltByBit</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>⚡ МОДЫ ОПТИМИЗАЦИИ <span class="badge free">FREE</span></h2>
+      </div>
+      <div class="section-desc">Бесплатные моды для максимального FPS и плавной игры на любом железе</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">Sodium + Lithium + Phosphor</div>
+          <span class="mod-type">Optimization — Fabric</span>
+          <div class="mod-desc">Связка из трёх модов: Sodium (рендеринг), Lithium (физика), Phosphor (освещение). До 300% прироста FPS.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://modrinth.com/user/CaffeineMC" target="_blank" rel="noopener" class="mod-source">Modrinth (CaffeineMC)</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">OptiFine</div>
+          <span class="mod-type">Optimization — Forge</span>
+          <div class="mod-desc">Классика: улучшенный рендеринг, шейдеры, зум, динамическое освещение. Увеличивает FPS в 2-3 раза.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span><span>Все серверы</span></div>
+          <a href="https://optifine.net" target="_blank" rel="noopener" class="mod-source">optifine.net</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Iris Shaders</div>
+          <span class="mod-type">Shaders — Fabric</span>
+          <div class="mod-desc">Шейдеры для Fabric, совместимые с OptiFine шейдер-паками. Работает вместе с Sodium. Красиво без потери FPS.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://irisshaders.dev" target="_blank" rel="noopener" class="mod-source">irisshaders.dev</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Entity Culling</div>
+          <span class="mod-type">Optimization</span>
+          <div class="mod-desc">Скрывает невидимые сущности и оптимизирует рендеринг. Даёт +20-50 FPS на больших фермах и серверах.</div>
+          <div class="mod-tags"><span>Spookytime</span><span>Funtime</span></div>
+          <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" rel="noopener" class="mod-source">CurseForge / Modrinth</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>🎨 БЕСПЛАТНЫЕ ВИЗУАЛЬНЫЕ МОДЫ <span class="badge free">FREE</span></h2>
+      </div>
+      <div class="section-desc">Бесплатные клиент-сайд визуальные моды для PVP: частицы, HUD, анимации, траектории и многое другое</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">PlasmaClient</div>
+          <span class="mod-type">Visual Mod</span>
+          <div class="mod-desc">Клиент-сайд мод с визуальными улучшениями для PVP: частицы, HUD элементы, кастомные анимации.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=PlasmaClient" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">SelectVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Мод с эффектами выделения целей, подсветкой игроков и кастомными визуальными индикаторами.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=SelectVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ParadoxVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Набор визуальных эффектов: частицы, траектории, кастомный HUD, анимации ударов.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=ParadoxVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">WarpVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Визуальные эффекты телепортации и перемещения: трейлы, частицы, анимации искривления пространства.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=WarpVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">CustomBlockOverlay</div>
+          <span class="mod-type">Visual Mod</span>
+          <div class="mod-desc">Кастомный оверлей блоков при наведении. Подсветка выбранного блока с настраиваемым цветом и прозрачностью.</div>
+          <div class="mod-tags"><span>Fabric</span><span>QoL</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=CustomBlockOverlay" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">TrajectoryGuard</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Предсказание траектории снарядов с защитой от античита. Отображает линию полёта стрел, снежков, жемчуга Края.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=TrajectoryGuard" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">DarknessVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Тёмная тема для визуальных эффектов: тёмные частицы, минималистичный HUD, приглушённые цвета.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Visuals</span><span>Тёмная тема</span></div>
+          <a href="https://modrinth.com/mods?q=DarknessVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">PrimeVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Премиальный набор визуальных улучшений: Hit Effects, Target Indicator, Damage Numbers, кастомные трейлы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=PrimeVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ViewModel-Changer</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Изменение положения предмета в руке (View Model). Настройка позиции по X, Y, Z для меча, лука, инструментов.</div>
+          <div class="mod-tags"><span>Fabric</span><span>QoL</span><span>Настройка</span></div>
+          <a href="https://modrinth.com/mod/viewmodelchanger" target="_blank" rel="noopener" class="mod-source">Modrinth — ViewModelChanger</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Do a Barrel Roll</div>
+          <span class="mod-type">Utility Mod — Fabric</span>
+          <div class="mod-desc">Наклон камеры при поворотах, рывках, полёте. Эффект как в Star Fox — камера наклоняется по направлению движения.</div>
+          <div class="mod-tags"><span>Fabric</span><span>QoL</span><span>Анимация</span></div>
+          <a href="https://modrinth.com/mod/do-a-barrel-roll" target="_blank" rel="noopener" class="mod-source">Modrinth — Do a Barrel Roll</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ZetaVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Визуальные эффекты с футуристическим стилем: неоновые частицы, голографический HUD, трейлы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=ZetaVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AgateVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Агатовые визуальные эффекты: мягкие частицы, кастомные анимации ударов, плавный HUD.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=AgateVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AnomaTweaks</div>
+          <span class="mod-type">Utility Mod — Fabric</span>
+          <div class="mod-desc">Сборник аномальных твиков: визуальные улучшения, кастомный HUD, анимации, небольшие PVP-утилиты.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Tweaks</span></div>
+          <a href="https://modrinth.com/mods?q=AnomaTweaks" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">SiriusVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Яркие визуальные эффекты: сияющие частицы, звёздные трейлы, глоу-эффекты на оружии и броне.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=SiriusVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">SoupApi (SoupVisuals)</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Визуальные эффекты для Soup PVP: частицы супа, индикаторы здоровья, HUD для классического PVP-режима.</div>
+          <div class="mod-tags"><span>Fabric</span><span>SoupPVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=SoupApi" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">SpectraVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Спектральные визуальные эффекты: радужные частицы, кастомный HUD с переливающимися цветами, трейлы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=SpectraVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">SoupBetter</div>
+          <span class="mod-type">Utility Mod</span>
+          <div class="mod-desc">Улучшение Soup PVP: авто-использование супа, отображение количества супов, визуальные индикаторы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>SoupPVP</span><span>Utility</span></div>
+          <a href="https://modrinth.com/mods?q=SoupBetter" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">FlashVisual</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Flash-эффекты: вспышки при попадании, критах, убийствах. Настраиваемые цвета и интенсивность.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=FlashVisual" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AdaptiveVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Адаптивные визуальные эффекты: автоматическая настройка частиц, HUD и анимаций под текущую ситуацию в бою.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=AdaptiveVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">EnoughVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Большой набор визуальных эффектов: Hit Particles, Damage Numbers, Target HUD, Block Overlay, Trajectory, и многое другое.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>All-in-One</span></div>
+          <a href="https://modrinth.com/mods?q=EnoughVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">TheCartel</div>
+          <span class="mod-type">Client Mod — Fabric</span>
+          <div class="mod-desc">Мод с визуальными утилитами: кастомные трейлы, подсветка игроков, цветовые схемы для HUD.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=TheCartel" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">PhantomVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Призрачные визуальные эффекты: полупрозрачные частицы, ghost trail, эффекты исчезновения, тени.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=PhantomVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">RainVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Дождевые визуальные эффекты: капли, линии дождя вокруг игрока, мокрые текстуры, настраиваемая плотность.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Visuals</span><span>Погода</span></div>
+          <a href="https://modrinth.com/mods?q=RainVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">StrangeVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Необычные визуальные эффекты: искажения, глитчи, нестандартные частицы и анимации для уникального стиля.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=StrangeVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ImpulseVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Импульсные эффекты: пульсирующие частицы, волны при ударах, анимированный HUD, динамические трейлы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=ImpulseVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">NotVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Минималистичные визуальные эффекты для PVP: Hit Markers, Damage Indicator, Target HUD в сдержанном стиле.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Минимализм</span></div>
+          <a href="https://modrinth.com/mods?q=NotVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">WantedVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Стиль «Wanted»: подсветка целей, индикаторы розыска, кастомные частицы убийств, агрессивный дизайн HUD.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=WantedVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">StarVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Звёздные визуальные эффекты: частицы в виде звёзд, мерцающий HUD, космические трейлы и анимации.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=StarVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AIVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">AI-визуальные эффекты: адаптивные частицы, интеллектуальный HUD, автоматическая подстройка под стиль боя.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>AI</span></div>
+          <a href="https://modrinth.com/mods?q=AIVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">BurstVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Взрывные визуальные эффекты: всплески частиц при критах, убийствах, блоках. Мощные и насыщенные анимации.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=BurstVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">IceVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Ледяная тема визуальных эффектов: морозные частицы, кристальные HUD-элементы, иней на оружии.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Ice Theme</span></div>
+          <a href="https://modrinth.com/mods?q=IceVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">KastrixVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Визуальные эффекты Kastrix: частицы, анимации ударов, кастомный Target HUD, Damage Numbers.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=KastrixVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">EclipseVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Затменные визуальные эффекты: тёмные частицы, контрастный HUD, эффекты солнечного/лунного затмения на экране.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Тёмная тема</span></div>
+          <a href="https://modrinth.com/mods?q=EclipseVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">LolyVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Лёгкие и красочные визуальные эффекты: пастельные частицы, милый HUD, яркие трейлы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Красочный</span></div>
+          <a href="https://modrinth.com/mods?q=LolyVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">RivalVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Сопернические визуальные эффекты: агрессивные частицы, индикаторы доминации, трейлы преследования.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=RivalVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">FlakeVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Снежные/хлопьевидные визуальные эффекты: падающие частицы, иней, кастомные снежные анимации.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Visuals</span><span>Зима</span></div>
+          <a href="https://modrinth.com/mods?q=FlakeVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">FunVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Забавные визуальные эффекты: частицы в виде эмодзи, конфетти при убийствах, юмористический HUD.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Fun</span></div>
+          <a href="https://modrinth.com/mods?q=FunVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">FentanylVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Агрессивные визуальные эффекты: пульсирующий экран, искажения, резкие частицы, мрачная цветовая палитра.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Агрессивный</span></div>
+          <a href="https://modrinth.com/mods?q=FentanylVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ShinyVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Блестящие визуальные эффекты: сияющие частицы, глоу-эффекты, металлические блики на броне и оружии.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Shiny</span></div>
+          <a href="https://modrinth.com/mods?q=ShinyVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">OnyxVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Ониксовая тема: чёрные частицы с редкими белыми вспышками, минималистичный тёмный HUD, строгий стиль.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Тёмная тема</span></div>
+          <a href="https://modrinth.com/mods?q=OnyxVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ZeroVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Минималистичные эффекты с нулевым оверхедом: тонкие частицы, прозрачный HUD, почти невидимые улучшения.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Минимализм</span></div>
+          <a href="https://modrinth.com/mods?q=ZeroVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">VegaVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Звёздные эффекты Веги: яркие голубые/белые частицы, космический HUD, трейлы как от кометы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Космос</span></div>
+          <a href="https://modrinth.com/mods?q=VegaVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">PrizrakVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Призрачные эффекты (Prizrak = Ghost): полупрозрачные частицы, эффект инвиза, ghost-трейлы, мерцание.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Ghost</span></div>
+          <a href="https://modrinth.com/mods?q=PrizrakVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">RebornLight</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Переработанное освещение: улучшенные тени, глобальное освещение, кастомные источники света, bloom-эффект.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Visuals</span><span>Освещение</span></div>
+          <a href="https://modrinth.com/mods?q=RebornLight" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AtomVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Атомные визуальные эффекты: ядерные частицы, радиоактивное свечение, дезинтеграция блоков.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=AtomVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">DestraVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Визуальные эффекты Destra: кастомные частицы, анимации убийств, Target HUD, Damage Numbers.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=DestraVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">ReallyVisuals</div>
+          <span class="mod-type">Visual Mod — Fabric</span>
+          <div class="mod-desc">Действительно качественные визуальные эффекты: проработанные частицы, плавный HUD, реалистичные трейлы.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=ReallyVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth / GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>💎 ПЛАТНЫЕ ВИЗУАЛЬНЫЕ МОДЫ <span class="badge paid">PAID</span></h2>
+      </div>
+      <div class="section-desc">Премиум визуальные моды с эксклюзивными эффектами, приобретаются отдельно</div>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div class="mod-name">PulseVisuals</div>
+          <span class="mod-type">Visual Mod — Premium</span>
+          <div class="mod-desc">Частицы при попадании, Target HUD, числа урона, эффект крита, предсказание траектории.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Premium</span></div>
+          <a href="https://modrinth.com/mods?q=PulseVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Moonlight</div>
+          <span class="mod-type">Visual Mod — Premium</span>
+          <div class="mod-desc">Премиум визуальный мод с уникальными эффектами: кастомные частицы, HUD, анимации, эксклюзивный дизайн.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Premium</span><span>Visuals</span></div>
+          <a href="https://modrinth.com/mods?q=Moonlight" target="_blank" rel="noopener" class="mod-source">Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">TopkaVisuals</div>
+          <span class="mod-type">Visual Mod — Premium</span>
+          <div class="mod-desc">Система визуализации комбо и убийств, комбат-статистика, Target HUD, индикаторы скорости и стрейфа.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Premium</span></div>
+          <a href="https://modrinth.com/mods?q=TopkaVisuals" target="_blank" rel="noopener" class="mod-source">Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">Mytheria</div>
+          <span class="mod-type">Visual Mod — Premium</span>
+          <div class="mod-desc">Мифические визуальные эффекты: магические частицы, древние руны, светящиеся ауры вокруг игрока и оружия.</div>
+          <div class="mod-tags"><span>Fabric</span><span>PVP</span><span>Premium</span></div>
+          <a href="https://modrinth.com/mods?q=Mytheria" target="_blank" rel="noopener" class="mod-source">Modrinth</a>
+        </div>
+        <div class="mod-card">
+          <div class="mod-name">AuraMod</div>
+          <span class="mod-type">Visual Mod — Premium</span>
+          <div class="mod-desc">Кастомные ауры вокруг игрока: огненная, ледяная, магическая, электрическая. Настраиваемый цвет и интенсивность.</div>
+          <div class="mod-tags"><span>Fabric</span><span>Visuals</span><span>Premium</span></div>
+          <a href="https://modrinth.com/mods?q=AuraMod" target="_blank" rel="noopener" class="mod-source">Modrinth</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>💡 СОВЕТЫ ДЛЯ ИГРЫ С МОДАМИ</h2>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-item">🔹 Для Spookytime и Funtime используйте Fabric + Sodium + Lithium — макс FPS без риска бана</div>
+        <div class="tip-item">🔹 Начинайте с 5-10 базовых модов (JEI, Minimap, OptiFine, ToggleSneak)</div>
+        <div class="tip-item">🔹 Обновляйте моды раз в месяц — разработчики фиксят баги и совместимость</div>
+        <div class="tip-item">🔹 Используйте Modrinth или CurseForge Launcher — они проверяют совместимость</div>
+        <div class="tip-item">🔹 На Spookytime PVP: ToggleSneak + Better Sprinting + Armor HUD — база</div>
+        <div class="tip-item">🔹 В PVE на Funtime: JEI + Xaero's Minimap + Waystones + AppleSkin</div>
+        <div class="tip-item">🔹 Всегда носите тотем во второй руке — Gravestone не спасёт от лавы</div>
+        <div class="tip-item">🔹 Настройте клавиши быстрого доступа к модам до начала игры</div>
+        <div class="tip-item">🔹 Визуальные моды (Visuals) работают только на клиенте — сервер их не видит</div>
+        <div class="tip-item">🔹 Используйте Modrinth для поиска Fabric-визуалов — там самые актуальные версии</div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="back-btn" onclick="showPage('main')">← НА ГЛАВНУЮ</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== Matrix Digital Rain =====
+function startMatrixRain(canvasId, columns) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let cols, drops;
+
+  function init(colCount) {
+    cols = colCount;
+    drops = [];
+    for (let i = 0; i < cols; i++) {
+      drops[i] = Math.floor(Math.random() * -100);
+    }
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.ceil(rect.width || window.innerWidth);
+    canvas.height = Math.ceil(rect.height || window.innerHeight);
+    const colWidth = 14;
+    init(Math.floor(canvas.width / colWidth));
+  }
+
+  const chars = '0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワンヱを0123456789';
+
+  function draw() {
+    ctx.fillStyle = 'rgba(5, 8, 10, 0.08)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const fontSize = 12;
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      const x = i * (canvas.width / drops.length);
+      const y = drops[i] * fontSize;
+
+      const brightness = Math.min(1, 0.3 + (y / canvas.height) * 0.7);
+      const alpha = 0.3 + brightness * 0.7;
+      ctx.fillStyle = `rgba(74, 222, 128, ${alpha})`;
+      ctx.fillText(char, x, y);
+
+      if (y > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  return setInterval(draw, 50);
+}
+
+// Запускаем дождь на левой половине главной
+let matrixRainInterval;
+matrixRainInterval = startMatrixRain('matrix-canvas');
+
+// ===== Ansoft Rain (текст) =====
+function startAnsoftRain(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const labels = ['LT4','HT3','LT1','LT2','LT3','HT2','HT1','HT4','THE','BEST','#СЕЛА-ДАЛА'];
+  let drops = [];
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.ceil(rect.width || window.innerWidth);
+    canvas.height = Math.ceil(rect.height || window.innerHeight);
+    initDrops();
+  }
+
+  function initDrops() {
+    drops = [];
+    const count = Math.floor(canvas.width / 28);
+    for (let i = 0; i < count; i++) {
+      drops.push(createDrop(i));
+    }
+  }
+
+  function createDrop(col) {
+    return {
+      text: labels[Math.floor(Math.random() * labels.length)],
+      x: col * (canvas.width / Math.floor(canvas.width / 28)) + (Math.random() - 0.5) * 20,
+      y: Math.random() * canvas.height,
+      speed: 0.4 + Math.random() * 1.2,
+      opacity: 0.45 + Math.random() * 0.5,
+      fontSize: 11 + Math.random() * 7
+    };
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < drops.length; i++) {
+      const d = drops[i];
+      d.y += d.speed;
+      d.x += (Math.random() - 0.5) * 0.4;
+
+      if (d.y > canvas.height + 40) {
+        drops[i] = createDrop(i);
+        drops[i].y = -30 - Math.random() * 40;
+      }
+
+      ctx.font = d.fontSize + 'px Inter, sans-serif';
+      ctx.fillStyle = `rgba(255, 255, 255, ${d.opacity})`;
+      ctx.fillText(d.text, d.x, d.y);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  return setInterval(draw, 50);
+}
+
+// Запускаем дождь на правой половине главной
+let ansoftRainInterval;
+ansoftRainInterval = startAnsoftRain('ansoft-canvas');
+
+// ===== Навигация =====
+function showPage(page) {
+  if (page === 'main') {
+    document.getElementById('main-page').style.display = 'flex';
+    document.getElementById('page-soft').classList.remove('active');
+    document.getElementById('page-ansoft').classList.remove('active');
+    document.getElementById('matrix-canvas').style.display = 'block';
+    document.getElementById('soft-matrix-canvas').style.display = 'none';
+    document.getElementById('ansoft-full-canvas').style.display = 'none';
+    if (matrixRainInterval) clearInterval(matrixRainInterval);
+    matrixRainInterval = startMatrixRain('matrix-canvas');
+    if (ansoftRainInterval) clearInterval(ansoftRainInterval);
+    ansoftRainInterval = startAnsoftRain('ansoft-canvas');
+  } else {
+    document.getElementById('main-page').style.display = 'none';
+    document.getElementById('matrix-canvas').style.display = 'none';
+    if (matrixRainInterval) clearInterval(matrixRainInterval);
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+
+    document.getElementById('soft-matrix-canvas').style.display = 'none';
+    document.getElementById('ansoft-full-canvas').style.display = 'none';
+    if (ansoftRainInterval) clearInterval(ansoftRainInterval);
+
+    if (page === 'soft') {
+      const canvas = document.getElementById('soft-matrix-canvas');
+      canvas.style.display = 'block';
+      startMatrixRain('soft-matrix-canvas');
+    } else if (page === 'ansoft') {
+      const canvas = document.getElementById('ansoft-full-canvas');
+      canvas.style.display = 'block';
+      ansoftRainInterval = startAnsoftRain('ansoft-full-canvas');
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
